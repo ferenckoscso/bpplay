@@ -161,12 +161,12 @@
         <div style="padding: 16px 18px; font-family: 'PT Mono', monospace; font-size: 13px; line-height: 1.75; overflow-x: auto;">
           <div style="color: #8a867a;"># Linux, after plugging in, identify the new entry:</div>
           <div style="color: #e8e4d8;">lsblk</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-kiosk-x86_64.img.gz | sudo dd of=/dev/sdX bs=4M status=progress</div>
+          <div style="color: #e3ab52;">gunzip -c bpplay-x64-kiosk-v2.2.0-R1-TRIAL-EN-6c1fed3.img.gz | sudo dd of=/dev/sdX bs=4M status=progress</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #8a867a; margin-top: 10px;"># macOS, after plugging in, identify the new device (e.g. /dev/disk4):</div>
           <div style="color: #e8e4d8;">diskutil list</div>
           <div style="color: #e8e4d8;">diskutil unmountDisk /dev/diskN</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-kiosk-x86_64.img.gz | sudo dd of=/dev/rdiskN bs=4m</div>
+          <div style="color: #e3ab52;">gunzip -c bpplay-x64-kiosk-v2.2.0-R1-TRIAL-EN-6c1fed3.img.gz | sudo dd of=/dev/rdiskN bs=4m</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #e8e4d8;">diskutil eject /dev/diskN</div>
         </div>

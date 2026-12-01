@@ -139,7 +139,7 @@
       <ul>
         <li>Egy USB-kulcs, legalább 8 GB (a jelenlegi tartalma törlődik).</li>
         <li><a href="https://etcher.balena.io">Balena Etcher</a> (ajánlott, ingyenes, Mac-en és Windowson egyforma).</li>
-        <li>A <code>bpplay-desktop-x86_64.img.gz</code> fájl (Google Drive link, fent).</li>
+        <li>Az image-fájl (<code>.img.gz</code>), amelyet a <a href="https://forms.gle/kuYU5TuvE6HMZJJe6">kérő űrlapon</a> kérhetsz el.</li>
         <li>Monitor, billentyűzet és egér a gépen magán; ehhez a kiadáshoz nincs szükség második eszközre vagy hálózati kapcsolatra a zenehallgatáshoz.</li>
       </ul>
       <p>A letöltött <code>.gz</code> fájl kb. 1,8 GB. A korábbi lemez-módú image-ekkel ellentétben ez a kiadás teljesen RAM-ba bootol: a kulcs csak egy kis beállítási területet tartalmaz (a beállításaid és a próbaidő-visszaszámlálás ott élnek), nem egy nagy, tartós partíciót.</p>
@@ -156,17 +156,18 @@
       </ul>
       <div class="bp-h4">B) <code style="font-size: 1.1em;">dd</code>: haladó Linux/Mac felhasználóknak</div>
       <div class="bp-warn"><b>Fontos biztonsági figyelmeztetés:</b> a <code>dd</code> visszafordíthatatlanul felülírja a célmeghajtót. Ha rossz eszközt adsz meg, adatot veszíthetsz. Mindig ellenőrizd kétszer az eszköznevet, mielőtt Entert nyomsz.</div>
+      <p>Az alábbi parancsokban a <code>&lt;a kapott fájl neve&gt;</code> helyére a kapott fájl nevét írd be.</p>
       <div class="bp-term">
         <div class="bp-term-bar">Linux / macOS</div>
         <div class="bp-term-body">
           <div style="color: #8a867a;"># Linux, csatlakoztatás után azonosítsd az új bejegyzést:</div>
           <div style="color: #e8e4d8;">lsblk</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-desktop-x86_64.img.gz | sudo dd of=/dev/sdX bs=4M status=progress</div>
+          <div style="color: #e3ab52;">gunzip -c &lt;a kapott fájl neve&gt; | sudo dd of=/dev/sdX bs=4M status=progress</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #8a867a; margin-top: 10px;"># macOS, csatlakoztatás után azonosítsd az új eszközt (pl. /dev/disk4):</div>
           <div style="color: #e8e4d8;">diskutil list</div>
           <div style="color: #e8e4d8;">diskutil unmountDisk /dev/diskN</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-desktop-x86_64.img.gz | sudo dd of=/dev/rdiskN bs=4m</div>
+          <div style="color: #e3ab52;">gunzip -c &lt;a kapott fájl neve&gt; | sudo dd of=/dev/rdiskN bs=4m</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #e8e4d8;">diskutil eject /dev/diskN</div>
         </div>

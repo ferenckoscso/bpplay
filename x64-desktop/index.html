@@ -139,7 +139,7 @@
       <ul>
         <li>A USB stick, at least 8 GB (its current contents will be erased).</li>
         <li><a href="https://etcher.balena.io">Balena Etcher</a> (recommended, free, identical on Mac and Windows).</li>
-        <li>The <code>bpplay-desktop-x86_64.img.gz</code> file (Google Drive link, above).</li>
+        <li>The image file (<code>.img.gz</code>), which you can request with the <a href="https://forms.gle/kuYU5TuvE6HMZJJe6">request form</a>.</li>
         <li>A monitor, keyboard and mouse on the machine itself; this edition needs no second device and no network connection to play music.</li>
       </ul>
       <p>The downloaded <code>.gz</code> file is about 1.8 GB. Unlike earlier disk-mode images, this edition boots entirely into RAM: the stick only holds a small settings area (your preferences and the trial countdown live there), not a large persistent partition.</p>
@@ -156,17 +156,18 @@
       </ul>
       <div class="bp-h4">B) <code style="font-size: 1.1em;">dd</code>: for advanced Linux/Mac users</div>
       <div class="bp-warn"><b>Important safety warning:</b> <code>dd</code> irreversibly overwrites the target device. If you specify the wrong device, you will lose data. Always double-check the device name before pressing Enter.</div>
+      <p>In the commands below, replace <code>&lt;the file name you received&gt;</code> with the name of the file you received.</p>
       <div class="bp-term">
         <div class="bp-term-bar">Linux / macOS</div>
         <div class="bp-term-body">
           <div style="color: #8a867a;"># Linux, after plugging in, identify the new entry:</div>
           <div style="color: #e8e4d8;">lsblk</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-desktop-x86_64.img.gz | sudo dd of=/dev/sdX bs=4M status=progress</div>
+          <div style="color: #e3ab52;">gunzip -c &lt;the file name you received&gt; | sudo dd of=/dev/sdX bs=4M status=progress</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #8a867a; margin-top: 10px;"># macOS, after plugging in, identify the new device (e.g. /dev/disk4):</div>
           <div style="color: #e8e4d8;">diskutil list</div>
           <div style="color: #e8e4d8;">diskutil unmountDisk /dev/diskN</div>
-          <div style="color: #e3ab52;">gunzip -c bpplay-desktop-x86_64.img.gz | sudo dd of=/dev/rdiskN bs=4m</div>
+          <div style="color: #e3ab52;">gunzip -c &lt;the file name you received&gt; | sudo dd of=/dev/rdiskN bs=4m</div>
           <div style="color: #e8e4d8;">sync</div>
           <div style="color: #e8e4d8;">diskutil eject /dev/diskN</div>
         </div>
